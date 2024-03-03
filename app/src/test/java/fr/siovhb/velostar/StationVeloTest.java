@@ -30,4 +30,12 @@ public class StationVeloTest {
         assertNotNull(uneStation);
         assertEquals(20, uneStation.getNbAttachesDisponibles());
     }
+    @Test
+    public void toStringTest() {
+        StationVelo uneStation;
+        uneStation = new StationVelo(2, "John Kennedy", 20, 25);
+        assertNotNull(uneStation);
+        String texte = uneStation.toString();
+        assertEquals("2-John Kennedy-25-20", texte);
+    }
 }

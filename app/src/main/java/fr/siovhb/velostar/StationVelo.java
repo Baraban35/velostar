@@ -36,4 +36,8 @@ public class StationVelo {
 	public int getNbVelosDisponibles() {
 		return _nbVelosDisponibles;
 	}
+	public String toString() {
+		String texte = this.getId() + "-" + this.getNom() + "-" + this.getNbVelosDisponibles() + "-" + this.getNbAttachesDisponibles();
+		return texte;
+	}
 }

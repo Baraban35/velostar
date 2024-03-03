@@ -17,8 +17,8 @@ import java.util.ArrayList;
 
 public class MainActivity extends AppCompatActivity {
     ListView listViewStations;
-    ArrayList<String> lesDonnees;
-    ArrayAdapter<String> adaptateur;
+    ArrayList<StationVelo> lesDonnees;
+    ArrayAdapter<StationVelo> adaptateur;
     private EditText editTextNom;
     private Button buttonAjouter;
 
@@ -37,16 +37,23 @@ public class MainActivity extends AppCompatActivity {
      */
     private void initialisations() {
         // instanciation de la source de données, ici 4 chaînes dans une collection de chaînes
-        this.lesDonnees = new ArrayList<String>();
-        this.lesDonnees.add("Champs libres");
-        this.lesDonnees.add("Marboeuf");
-        this.lesDonnees.add("Pain levé");
-        this.lesDonnees.add("La Poterie");
+        this.lesDonnees = new ArrayList<StationVelo>();
+        this.lesDonnees = new ArrayList<StationVelo>();
+        StationVelo uneStation;
+        uneStation = new StationVelo(10, "Champs libres", 10, 5);
+        this.lesDonnees.add(uneStation);
+        uneStation = new StationVelo(20, "Marboeuf", 20, 15);
+        this.lesDonnees.add(uneStation);
+        uneStation = new StationVelo(30, "Pain levé", 30, 20);
+        this.lesDonnees.add(uneStation);
+        uneStation = new StationVelo(40, "La Poterie", 40, 25);
+        this.lesDonnees.add(uneStation);
+
 
         // on récupère l'id du composant ListView
         this.listViewStations = (ListView) this.findViewById(R.id.listViewStations);
         // on crée l'adaptateur en lui indiquant l'activité, le layout et la source de données
-        this.adaptateur = new ArrayAdapter<String>(this, android.R.layout.simple_list_item_1, this.lesDonnees );
+        this.adaptateur = new ArrayAdapter<StationVelo>(this, android.R.layout.simple_list_item_1, this.lesDonnees );
         // on associe l'adaptateur au composant ListView
         this.listViewStations.setAdapter(adaptateur);
 
@@ -70,7 +77,7 @@ public class MainActivity extends AppCompatActivity {
      */
     private class ItemOnClick implements AdapterView.OnItemClickListener{
         public void onItemClick(AdapterView<?> adapterView, View view, int position, long id) {
-            Toast.makeText(MainActivity.this, lesDonnees.get(position), Toast.LENGTH_LONG).show();
+            Toast.makeText(MainActivity.this, lesDonnees.get(position).getNom(), Toast.LENGTH_LONG).show();
         }
     }
 
@@ -81,7 +88,8 @@ public class MainActivity extends AppCompatActivity {
         public void onClick(View v) {
             // on récupère le nom de station à partir de la zone editable
             String leNom = editTextNom.getText().toString();
-            lesDonnees.add(0, leNom); // ajout en début de liste
+            StationVelo laStation = new StationVelo(0, leNom, 0,0);
+            lesDonnees.add(0, laStation); // ajout en début de liste
             // on prévient l'adaptateur que la source de données a changé
             adaptateur.notifyDataSetChanged();
         }
@@ -115,7 +123,6 @@ public class MainActivity extends AppCompatActivity {
             buttonAjouter.setEnabled(editable.toString().length() > 0);
         }
     }
-
 
     //endregion
 }
