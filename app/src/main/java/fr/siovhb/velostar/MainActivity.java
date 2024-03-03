@@ -1,14 +1,18 @@
 package fr.siovhb.velostar;
 
+import android.content.Context;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
+import android.view.LayoutInflater;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ListView;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -18,7 +22,7 @@ import java.util.ArrayList;
 public class MainActivity extends AppCompatActivity {
     ListView listViewStations;
     ArrayList<StationVelo> lesDonnees;
-    ArrayAdapter<StationVelo> adaptateur;
+    StationVeloAdapter adaptateur;
     private EditText editTextNom;
     private Button buttonAjouter;
 
@@ -53,7 +57,7 @@ public class MainActivity extends AppCompatActivity {
         // on récupère l'id du composant ListView
         this.listViewStations = (ListView) this.findViewById(R.id.listViewStations);
         // on crée l'adaptateur en lui indiquant l'activité, le layout et la source de données
-        this.adaptateur = new ArrayAdapter<StationVelo>(this, android.R.layout.simple_list_item_1, this.lesDonnees );
+        this.adaptateur = new StationVeloAdapter(this, R.layout.stationvelo_list_item, this.lesDonnees );
         // on associe l'adaptateur au composant ListView
         this.listViewStations.setAdapter(adaptateur);
 
@@ -125,4 +129,47 @@ public class MainActivity extends AppCompatActivity {
     }
 
     //endregion
+    /**
+     * Classe interne servant d'adaptateur aux stations de vélo
+     */
+    private class StationVeloAdapter extends ArrayAdapter<StationVelo> {
+        private final Context context;
+        private final ArrayList<StationVelo> values;
+        private final int resource;
+
+        public StationVeloAdapter(Context context, int resource, ArrayList<StationVelo> values) {
+            super(context, resource, values);
+            this.resource = resource;
+            this.context = context;
+            this.values = values;
+        }
+        @Override
+        /**
+         * Redéfinit la méthode getView qui construit la vue pour l'élément situé à
+         * la position spécifiée
+         */
+        public View getView(int position, View convertView, ViewGroup parent) {
+            LayoutInflater inflater;
+            View rowView;
+            TextView textViewStationNom, textViewStationId;
+            StationVelo uneStationVelo;
+
+            // demande d'obtention d'un désérialisateur de layout xml,
+            // càd un objet qui sait transformer un fichier xml en objet View
+            inflater = (LayoutInflater) context.getSystemService(Context.LAYOUT_INFLATER_SERVICE);
+            // demande à désérialiser le fichier xml identifié par l'id de ressource en objet View
+            // rowView est alors un objet regroupant les vues définies dans le layout d'une ligne
+            rowView = inflater.inflate(this.resource, parent, false);
+            // récupère chaque widget du layout d'un élément
+            textViewStationNom = (TextView) rowView.findViewById(R.id.textViewNom);
+            textViewStationId = (TextView) rowView.findViewById(R.id.textViewId);
+
+            // affecte le contenu des widgets d'après le contenu de l'élément reçu
+            uneStationVelo = values.get(position);
+            textViewStationId.setText(String.valueOf(uneStationVelo.getId()));
+            textViewStationNom.setText(uneStationVelo.getNom());
+
+            return rowView;
+        }
+    }
 }
