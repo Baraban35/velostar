@@ -48,8 +48,9 @@ public class MainActivity extends AppCompatActivity {
         // on associe l'adaptateur au composant ListView
         this.listViewStations.setAdapter(adaptateur);
 
-        // on traite le clic court sur les éléments de la liste
+        // on traite les clics court et long sur les éléments de la liste
         this.listViewStations.setOnItemClickListener(new ItemOnClick());
+        this.listViewStations.setOnItemLongClickListener(new ItemOnLongClick());
 
         // on récupère l'id de la zone d'édition d'un nom de station
         this.editTextNom = (EditText) this.findViewById(R.id.editTextNom);
@@ -81,5 +82,16 @@ public class MainActivity extends AppCompatActivity {
             adaptateur.notifyDataSetChanged();
         }
     }
+    /**
+     * Classe interne servant d'écouteur de l'événement click long sur un des éléments de la liste
+     */
+    private class ItemOnLongClick implements AdapterView.OnItemLongClickListener {
+        public boolean onItemLongClick(AdapterView<?> adapterView, View view, int position, long id) {
+            lesDonnees.remove(position);
+            adaptateur.notifyDataSetChanged();
+            return true;
+        }
+    }
+
     //endregion
 }
