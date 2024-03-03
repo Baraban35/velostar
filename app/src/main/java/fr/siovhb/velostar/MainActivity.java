@@ -76,7 +76,7 @@ public class MainActivity extends AppCompatActivity {
         public void onClick(View v) {
             // on récupère le nom de station à partir de la zone editable
             String leNom = editTextNom.getText().toString();
-            lesDonnees.add(leNom); // ajout en fin de liste
+            lesDonnees.add(0, leNom); // ajout en début de liste
             // on prévient l'adaptateur que la source de données a changé
             adaptateur.notifyDataSetChanged();
         }
