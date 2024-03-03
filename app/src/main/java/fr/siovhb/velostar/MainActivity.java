@@ -151,7 +151,7 @@ public class MainActivity extends AppCompatActivity {
         public View getView(int position, View convertView, ViewGroup parent) {
             LayoutInflater inflater;
             View rowView;
-            TextView textViewStationNom, textViewStationId;
+            TextView textViewStationNom, textViewStationId, textViewStationNbVelosDispos, textViewStationNbAttachesDispos;
             StationVelo uneStationVelo;
 
             // demande d'obtention d'un désérialisateur de layout xml,
@@ -163,11 +163,15 @@ public class MainActivity extends AppCompatActivity {
             // récupère chaque widget du layout d'un élément
             textViewStationNom = (TextView) rowView.findViewById(R.id.textViewNom);
             textViewStationId = (TextView) rowView.findViewById(R.id.textViewId);
+            textViewStationNbAttachesDispos = (TextView) rowView.findViewById(R.id.textViewNbAttachesDisponibles);
+            textViewStationNbVelosDispos = (TextView) rowView.findViewById(R.id.textViewNbVelosDisponibles);
 
             // affecte le contenu des widgets d'après le contenu de l'élément reçu
             uneStationVelo = values.get(position);
             textViewStationId.setText(String.valueOf(uneStationVelo.getId()));
             textViewStationNom.setText(uneStationVelo.getNom());
+            textViewStationNbVelosDispos.setText(String.valueOf(uneStationVelo.getNbVelosDisponibles()));
+            textViewStationNbAttachesDispos.setText(String.valueOf(uneStationVelo.getNbAttachesDisponibles()));
 
             return rowView;
         }
