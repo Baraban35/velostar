@@ -1,6 +1,8 @@
 package fr.siovhb.velostar;
 
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.view.View;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
@@ -54,9 +56,11 @@ public class MainActivity extends AppCompatActivity {
 
         // on récupère l'id de la zone d'édition d'un nom de station
         this.editTextNom = (EditText) this.findViewById(R.id.editTextNom);
+        this.editTextNom.addTextChangedListener(new TextNomOnChange());
 
         // on récupère l'id du bouton Ajouter
         this.buttonAjouter = (Button) this.findViewById(R.id.buttonAjouter);
+        this.buttonAjouter.setEnabled(false);
         this.buttonAjouter.setOnClickListener(new BoutonAjouterOnClick());
     }
 
@@ -92,6 +96,26 @@ public class MainActivity extends AppCompatActivity {
             return true;
         }
     }
+    /**
+     * Classe interne servant d'écouteur de l'événement change sur un nouveau nom de station
+     */
+    private class TextNomOnChange implements TextWatcher {
+        @Override
+        public void beforeTextChanged(CharSequence charSequence, int i, int i1, int i2) {
+
+        }
+
+        @Override
+        public void onTextChanged(CharSequence charSequence, int i, int i1, int i2) {
+
+        }
+
+        @Override
+        public void afterTextChanged(Editable editable) {
+            buttonAjouter.setEnabled(editable.toString().length() > 0);
+        }
+    }
+
 
     //endregion
 }
