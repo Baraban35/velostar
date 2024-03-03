@@ -1,0 +1,85 @@
+package fr.siovhb.velostar;
+
+import android.os.Bundle;
+import android.view.View;
+import android.widget.AdapterView;
+import android.widget.ArrayAdapter;
+import android.widget.Button;
+import android.widget.EditText;
+import android.widget.ListView;
+import android.widget.Toast;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+import java.util.ArrayList;
+
+public class MainActivity extends AppCompatActivity {
+    ListView listViewStations;
+    ArrayList<String> lesDonnees;
+    ArrayAdapter<String> adaptateur;
+    private EditText editTextNom;
+    private Button buttonAjouter;
+
+    /**
+     * Méthode appelée lors de la création de l'activité
+     */
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_stationvelos_main);
+        initialisations();
+    }
+    /**
+     * Initialise les attributs privés référençant les widgets de l'interface utilisateur
+     * Instancie les écouteurs et les affecte sur les objets souhaités
+     */
+    private void initialisations() {
+        // instanciation de la source de données, ici 4 chaînes dans une collection de chaînes
+        this.lesDonnees = new ArrayList<String>();
+        this.lesDonnees.add("Champs libres");
+        this.lesDonnees.add("Marboeuf");
+        this.lesDonnees.add("Pain levé");
+        this.lesDonnees.add("La Poterie");
+
+        // on récupère l'id du composant ListView
+        this.listViewStations = (ListView) this.findViewById(R.id.listViewStations);
+        // on crée l'adaptateur en lui indiquant l'activité, le layout et la source de données
+        this.adaptateur = new ArrayAdapter<String>(this, android.R.layout.simple_list_item_1, this.lesDonnees );
+        // on associe l'adaptateur au composant ListView
+        this.listViewStations.setAdapter(adaptateur);
+
+        // on traite le clic court sur les éléments de la liste
+        this.listViewStations.setOnItemClickListener(new ItemOnClick());
+
+        // on récupère l'id de la zone d'édition d'un nom de station
+        this.editTextNom = (EditText) this.findViewById(R.id.editTextNom);
+
+        // on récupère l'id du bouton Ajouter
+        this.buttonAjouter = (Button) this.findViewById(R.id.buttonAjouter);
+        this.buttonAjouter.setOnClickListener(new BoutonAjouterOnClick());
+    }
+
+    //region classes écouteurs
+    /**
+     * Classe interne servant d'écouteur de l'événement click sur un des éléments de la liste
+     */
+    private class ItemOnClick implements AdapterView.OnItemClickListener{
+        public void onItemClick(AdapterView<?> adapterView, View view, int position, long id) {
+            Toast.makeText(MainActivity.this, lesDonnees.get(position), Toast.LENGTH_LONG).show();
+        }
+    }
+
+    /**
+     * Classe interne servant d'écouteur de l'événement click sur le bouton Ajouter
+     */
+    private class BoutonAjouterOnClick implements View.OnClickListener {
+        public void onClick(View v) {
+            // on récupère le nom de station à partir de la zone editable
+            String leNom = editTextNom.getText().toString();
+            lesDonnees.add(leNom); // ajout en fin de liste
+            // on prévient l'adaptateur que la source de données a changé
+            adaptateur.notifyDataSetChanged();
+        }
+    }
+    //endregion
+}

@@ -1,0 +1,12 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Base.Theme.Velostar" parent="Theme.AppCompat.Light.DarkActionBar">
+        <!-- Customize your light theme here. -->
+        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+        <item name="colorPrimary">@color/design_default_color_primary_variant</item>
+        <item name="colorSecondary">@color/design_default_color_secondary</item>
+        <item name="android:colorBackground">@color/design_default_color_background</item>
+    </style>
+
+    <style name="Theme.Velostar" parent="Base.Theme.Velostar" />
+</resources>
