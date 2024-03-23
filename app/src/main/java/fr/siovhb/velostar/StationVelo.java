@@ -9,6 +9,8 @@ public class StationVelo {
 	private String _nom;				// nom de la station
 	private int _nbAttachesDisponibles;	// nombre d'attaches disponibles
 	private int _nbVelosDisponibles;	// nombre de vélos disponibles
+	private double _latitude;
+	private double _longitude;
 
 	/**
 	 * Initialise une instance de station
@@ -22,6 +24,16 @@ public class StationVelo {
 		this._nom = nom.trim();
 		this._nbAttachesDisponibles = nbAttachesDisponibles;
 		this._nbVelosDisponibles = nbVelosDisponibles;
+		this._latitude = 0;
+		this._longitude = 0;
+	}
+	public StationVelo(int id, String nom, int nbAttachesDisponibles, int nbVelosDisponibles, double longitude, double latitude)
+	{	this._id = id;
+		this._nom = nom.trim();
+		this._nbAttachesDisponibles = nbAttachesDisponibles;
+		this._nbVelosDisponibles = nbVelosDisponibles;
+		this._latitude = latitude;
+		this._longitude = longitude;
 	}
 	/** Accesseurs */
 	public int getId()
@@ -39,5 +51,13 @@ public class StationVelo {
 	public String toString() {
 		String texte = this.getId() + "-" + this.getNom() + "-" + this.getNbVelosDisponibles() + "-" + this.getNbAttachesDisponibles();
 		return texte;
+	}
+
+	public double getLatitude() {
+		return _latitude;
+	}
+
+	public double getLongitude() {
+		return _longitude;
 	}
 }

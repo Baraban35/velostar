@@ -46,16 +46,10 @@ public class MainActivity extends AppCompatActivity {
         // instanciation de la source de données, ici 4 chaînes dans une collection de chaînes
         this.lesDonnees = new ArrayList<StationVelo>();
         this.lesDonnees = new ArrayList<StationVelo>();
-        StationVelo uneStation;
-        uneStation = new StationVelo(10, "Champs libres", 10, 5);
-        this.lesDonnees.add(uneStation);
-        uneStation = new StationVelo(20, "Marboeuf", 20, 15);
-        this.lesDonnees.add(uneStation);
-        uneStation = new StationVelo(30, "Pain levé", 30, 20);
-        this.lesDonnees.add(uneStation);
-        uneStation = new StationVelo(40, "La Poterie", 40, 25);
-        this.lesDonnees.add(uneStation);
-
+        this.lesDonnees.add(new StationVelo(0,"Champs libres",15,10,-1.67444,48.10556));
+        this.lesDonnees.add(new StationVelo(1,"Marboeuf",15,10,-1.70214,48.11167));
+        this.lesDonnees.add(new StationVelo(2,"Pain levé",15,10,-1.65976,48.12351));
+        this.lesDonnees.add(new StationVelo(3,"La Poterie",15,10,-1.6596,48.12343));
 
         // on récupère l'id du composant ListView
         this.listViewStations = (ListView) this.findViewById(R.id.listViewStations);
@@ -85,7 +79,7 @@ public class MainActivity extends AppCompatActivity {
     private class ItemOnClick implements AdapterView.OnItemClickListener{
         public void onItemClick(AdapterView<?> adapterView, View view, int position, long id) {
             Toast.makeText(MainActivity.this, lesDonnees.get(position).getNom(), Toast.LENGTH_LONG).show();
-            Intent uneIntention ;
+            Intent uneIntention;
 //            uneIntention=new Intent(Intent.ACTION_VIEW);
 //            uneIntention.setData(Uri.parse("https://data.explore.star.fr/page/home/"));
             uneIntention = new Intent(Intent.ACTION_DIAL);
@@ -93,12 +87,20 @@ public class MainActivity extends AppCompatActivity {
 //            if (uneIntention.resolveActivity(getPackageManager()) != null) {
 //                startActivity(uneIntention);
 //            }
-            try {
-                startActivity(uneIntention);
-            }
-            catch (ActivityNotFoundException uneException) {
-                Toast.makeText(MainActivity.this, "Pas de gestionnaire d'appels installé", Toast.LENGTH_LONG);
-            }
+//            try {
+//                startActivity(uneIntention);
+//            }
+//            catch (ActivityNotFoundException uneException) {
+//                Toast.makeText(MainActivity.this, "Pas de gestionnaire d'appels installé", Toast.LENGTH_LONG);
+//            }
+//        }
+            String uriLocation;
+            StationVelo laStation;
+            laStation = lesDonnees.get(position);
+            uriLocation = "geo:" + laStation.getLatitude() + "," + laStation.getLongitude();
+            uneIntention = new Intent(Intent.ACTION_VIEW);
+            uneIntention.setData(Uri.parse(uriLocation));
+            startActivity(uneIntention);
         }
     }
 

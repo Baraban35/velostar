@@ -38,4 +38,12 @@ public class StationVeloTest {
         String texte = uneStation.toString();
         assertEquals("2-John Kennedy-25-20", texte);
     }
+    @Test
+    public void creerStationAvecLocalisationTest() {
+        StationVelo uneStation;
+        uneStation = new StationVelo(2, "John Kennedy", 20, 25, -1.702077, 48.111749);
+        assertNotNull(uneStation);
+        assertEquals(-1.702077, uneStation.getLongitude(), 0);
+        assertEquals(48.111749, uneStation.getLatitude(), 0);
+    }
 }
