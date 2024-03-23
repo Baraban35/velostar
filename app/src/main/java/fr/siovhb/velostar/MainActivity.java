@@ -1,6 +1,7 @@
 package fr.siovhb.velostar;
 
 import android.content.Context;
+import android.content.Intent;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
@@ -15,6 +16,10 @@ import android.widget.ListView;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.activity.result.ActivityResult;
+import androidx.activity.result.ActivityResultCallback;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 
 import java.util.ArrayList;
@@ -24,7 +29,8 @@ public class MainActivity extends AppCompatActivity {
     ArrayList<StationVelo> lesDonnees;
     StationVeloAdapter adaptateur;
     private EditText editTextNom;
-    private Button buttonAjouter;
+    // ajout de la déclaration du lanceur d'activité en propriété d'instance
+    ActivityResultLauncher<Intent> activityLauncher;
 
     /**
      * Méthode appelée lors de la création de l'activité
@@ -65,39 +71,30 @@ public class MainActivity extends AppCompatActivity {
         this.listViewStations.setOnItemClickListener(new ItemOnClick());
         this.listViewStations.setOnItemLongClickListener(new ItemOnLongClick());
 
-        // on récupère l'id de la zone d'édition d'un nom de station
-        this.editTextNom = (EditText) this.findViewById(R.id.editTextNom);
-        this.editTextNom.addTextChangedListener(new TextNomOnChange());
-
-        // on récupère l'id du bouton Ajouter
-        this.buttonAjouter = (Button) this.findViewById(R.id.buttonAjouter);
-        this.buttonAjouter.setEnabled(false);
-        this.buttonAjouter.setOnClickListener(new BoutonAjouterOnClick());
+        // instanciation du lanceur d'activité en vue d'un résultat
+        activityLauncher = registerForActivityResult(
+                new ActivityResultContracts.StartActivityForResult(),
+                new DetailActivityResultCallBack() );
     }
 
     //region classes écouteurs
-    /**
-     * Classe interne servant d'écouteur de l'événement click sur un des éléments de la liste
-     */
     private class ItemOnClick implements AdapterView.OnItemClickListener{
         public void onItemClick(AdapterView<?> adapterView, View view, int position, long id) {
-            Toast.makeText(MainActivity.this, lesDonnees.get(position).getNom(), Toast.LENGTH_LONG).show();
+            Intent uneIntention;
+            StationVelo uneStation;
+
+            uneIntention = new Intent(MainActivity.this, DetailActivity.class);
+            uneStation = lesDonnees.get(position);
+
+            uneIntention.putExtra(DetailActivity.STATION_ID, uneStation.getId());
+            uneIntention.putExtra(DetailActivity.STATION_NOM, uneStation.getNom());
+            uneIntention.putExtra(DetailActivity.STATION_NBVELOSDISPOS, uneStation.getNbVelosDisponibles());
+            uneIntention.putExtra(DetailActivity.STATION_POSITION, position);
+
+            activityLauncher.launch(uneIntention);
         }
     }
 
-    /**
-     * Classe interne servant d'écouteur de l'événement click sur le bouton Ajouter
-     */
-    private class BoutonAjouterOnClick implements View.OnClickListener {
-        public void onClick(View v) {
-            // on récupère le nom de station à partir de la zone editable
-            String leNom = editTextNom.getText().toString();
-            StationVelo laStation = new StationVelo(0, leNom, 0,0);
-            lesDonnees.add(0, laStation); // ajout en début de liste
-            // on prévient l'adaptateur que la source de données a changé
-            adaptateur.notifyDataSetChanged();
-        }
-    }
     /**
      * Classe interne servant d'écouteur de l'événement click long sur un des éléments de la liste
      */
@@ -109,22 +106,21 @@ public class MainActivity extends AppCompatActivity {
         }
     }
     /**
-     * Classe interne servant d'écouteur de l'événement change sur un nouveau nom de station
+     * Classe définissant le traitement sur réception du résultat de l'activity DetailActivity
      */
-    private class TextNomOnChange implements TextWatcher {
+    private class DetailActivityResultCallBack implements ActivityResultCallback<ActivityResult> {
         @Override
-        public void beforeTextChanged(CharSequence charSequence, int i, int i1, int i2) {
-
-        }
-
-        @Override
-        public void onTextChanged(CharSequence charSequence, int i, int i1, int i2) {
-
-        }
-
-        @Override
-        public void afterTextChanged(Editable editable) {
-            buttonAjouter.setEnabled(editable.toString().length() > 0);
+        public void onActivityResult(ActivityResult result) {
+            if (result.getResultCode() == RESULT_OK) { // vérification du résultat retourné
+                String leNom;
+                int position;
+                position = result.getData().getIntExtra(DetailActivity.STATION_POSITION, -1);
+                if ( position >= 0 ) {
+                    leNom = result.getData().getStringExtra(DetailActivity.STATION_NOM);
+                    lesDonnees.get(position).setNom(leNom);
+                    adaptateur.notifyDataSetChanged();
+                }
+            }
         }
     }
 

@@ -4,6 +4,10 @@
     <string name="app_name">Liste stations vélos</string>
     <string name="action_settings">Settings</string>
     <string name="bouton">Ajouter</string>
+    <string name="boutonModifier">Modifier</string>
     <string name="nouveau">Nouvelle station</string>
+    <string name="inviteNom">Nom station</string>
+    <string name="inviteNbVelos">Nombre vélos dispos</string>
+    <string name="detailTitle">Détail station de vélo</string>
 
 </resources>

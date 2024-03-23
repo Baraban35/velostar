@@ -38,4 +38,20 @@ public class StationVeloTest {
         String texte = uneStation.toString();
         assertEquals("2-John Kennedy-25-20", texte);
     }
+    @Test
+    public void setNomTest() {
+        StationVelo uneStation;
+        uneStation = new StationVelo(2, "John Kennedy", 20, 25);
+        assertNotNull(uneStation);
+        uneStation.setNom("John Lennon");
+        assertEquals("John Lennon", uneStation.getNom());
+    }
+    @Test
+    public void setNbVelosDisponiblesTest() {
+        StationVelo uneStation;
+        uneStation = new StationVelo(2, "John Kennedy", 20, 25);
+        assertNotNull(uneStation);
+        uneStation.setNbVelosDisponibles(30);
+        assertEquals(30, uneStation.getNbVelosDisponibles());
+    }
 }

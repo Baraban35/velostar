@@ -9,21 +9,6 @@
     android:paddingTop="16dp"
     tools:context=".MainActivity" >
 
-    <EditText
-        android:id="@+id/editTextNom"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:hint="@string/nouveau"
-        android:height="48dp"
-        android:inputType="text|textCapWords"
-        android:autofillHints="" />
-
-    <Button
-        android:id="@+id/buttonAjouter"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="@string/bouton" />
-
     <ListView
         android:id="@+id/listViewStations"
         android:layout_width="match_parent"

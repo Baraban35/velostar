@@ -40,4 +40,12 @@ public class StationVelo {
 		String texte = this.getId() + "-" + this.getNom() + "-" + this.getNbVelosDisponibles() + "-" + this.getNbAttachesDisponibles();
 		return texte;
 	}
+
+	public void setNom(String _nom) {
+		this._nom = _nom.trim();
+	}
+
+	public void setNbVelosDisponibles(int _nbVelosDisponibles) {
+		this._nbVelosDisponibles = _nbVelosDisponibles;
+	}
 }
