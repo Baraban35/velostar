@@ -1,5 +1,6 @@
 package fr.siovhb.velostar;
 
+import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
@@ -85,11 +86,21 @@ public class MainActivity extends AppCompatActivity {
         public void onItemClick(AdapterView<?> adapterView, View view, int position, long id) {
             Toast.makeText(MainActivity.this, lesDonnees.get(position).getNom(), Toast.LENGTH_LONG).show();
             Intent uneIntention ;
-            uneIntention=new Intent(Intent.ACTION_VIEW);
-            uneIntention.setData(Uri.parse("https://data.explore.star.fr/page/home/"));
-            startActivity(uneIntention) ;
+//            uneIntention=new Intent(Intent.ACTION_VIEW);
+//            uneIntention.setData(Uri.parse("https://data.explore.star.fr/page/home/"));
+            uneIntention = new Intent(Intent.ACTION_DIAL);
+            uneIntention.setData(Uri.parse("tel:0671626364"));
+//            if (uneIntention.resolveActivity(getPackageManager()) != null) {
+//                startActivity(uneIntention);
+//            }
+            try {
+                startActivity(uneIntention);
+            }
+            catch (ActivityNotFoundException uneException) {
+                Toast.makeText(MainActivity.this, "Pas de gestionnaire d'appels installé", Toast.LENGTH_LONG);
+            }
         }
-    }q
+    }
 
     /**
      * Classe interne servant d'écouteur de l'événement click sur le bouton Ajouter
