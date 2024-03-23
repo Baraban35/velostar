@@ -1,6 +1,8 @@
 package fr.siovhb.velostar;
 
 import android.content.Context;
+import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
@@ -82,8 +84,12 @@ public class MainActivity extends AppCompatActivity {
     private class ItemOnClick implements AdapterView.OnItemClickListener{
         public void onItemClick(AdapterView<?> adapterView, View view, int position, long id) {
             Toast.makeText(MainActivity.this, lesDonnees.get(position).getNom(), Toast.LENGTH_LONG).show();
+            Intent uneIntention ;
+            uneIntention=new Intent(Intent.ACTION_VIEW);
+            uneIntention.setData(Uri.parse("https://data.explore.star.fr/page/home/"));
+            startActivity(uneIntention) ;
         }
-    }
+    }q
 
     /**
      * Classe interne servant d'écouteur de l'événement click sur le bouton Ajouter
