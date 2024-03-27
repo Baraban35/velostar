@@ -82,8 +82,8 @@ public class MainActivity extends AppCompatActivity {
             Intent uneIntention;
 //            uneIntention=new Intent(Intent.ACTION_VIEW);
 //            uneIntention.setData(Uri.parse("https://data.explore.star.fr/page/home/"));
-            uneIntention = new Intent(Intent.ACTION_DIAL);
-            uneIntention.setData(Uri.parse("tel:0671626364"));
+//            uneIntention = new Intent(Intent.ACTION_DIAL);
+//            uneIntention.setData(Uri.parse("tel:0671626364"));
 //            if (uneIntention.resolveActivity(getPackageManager()) != null) {
 //                startActivity(uneIntention);
 //            }
@@ -94,6 +94,19 @@ public class MainActivity extends AppCompatActivity {
 //                Toast.makeText(MainActivity.this, "Pas de gestionnaire d'appels installé", Toast.LENGTH_LONG);
 //            }
 //        }
+//            try {
+//                uneIntention = new Intent(Intent.ACTION_SENDTO);
+//                uneIntention.setData(Uri.parse("mailto:"));
+//                uneIntention.putExtra(Intent.EXTRA_EMAIL, new String[]{"sio2@lycee-basch.fr"});
+//                uneIntention.putExtra(Intent.EXTRA_SUBJECT, "Révisions pour examens");
+//                Uri uneUri = Uri.parse("1452");
+//                uneIntention.setData(uneUri);
+//                startActivity(uneIntention);
+//            }
+//            catch (ActivityNotFoundException uneException) {
+//                Toast.makeText(MainActivity.this, "Pas de gestionnaire d'emails", Toast.LENGTH_LONG);
+//            }
+
             String uriLocation;
             StationVelo laStation;
             laStation = lesDonnees.get(position);
