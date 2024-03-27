@@ -7,6 +7,7 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -45,18 +46,14 @@ public class MainActivity extends AppCompatActivity {
     private void initialisations() {
         // instanciation de la source de données, ici 4 chaînes dans une collection de chaînes
         this.lesDonnees = new ArrayList<StationVelo>();
-        this.lesDonnees = new ArrayList<StationVelo>();
-        this.lesDonnees.add(new StationVelo(0,"Champs libres",15,10,-1.67444,48.10556));
-        this.lesDonnees.add(new StationVelo(1,"Marboeuf",15,10,-1.70214,48.11167));
-        this.lesDonnees.add(new StationVelo(2,"Pain levé",15,10,-1.65976,48.12351));
-        this.lesDonnees.add(new StationVelo(3,"La Poterie",15,10,-1.6596,48.12343));
+//        this.lesDonnees = new ArrayList<StationVelo>();
+//        this.lesDonnees.add(new StationVelo(0,"Champs libres",15,10,-1.67444,48.10556));
+//        this.lesDonnees.add(new StationVelo(1,"Marboeuf",15,10,-1.70214,48.11167));
+//        this.lesDonnees.add(new StationVelo(2,"Pain levé",15,10,-1.65976,48.12351));
+//        this.lesDonnees.add(new StationVelo(3,"La Poterie",15,10,-1.6596,48.12343));
 
         // on récupère l'id du composant ListView
         this.listViewStations = (ListView) this.findViewById(R.id.listViewStations);
-        // on crée l'adaptateur en lui indiquant l'activité, le layout et la source de données
-        this.adaptateur = new StationVeloAdapter(this, R.layout.stationvelo_list_item, this.lesDonnees );
-        // on associe l'adaptateur au composant ListView
-        this.listViewStations.setAdapter(adaptateur);
 
         // on traite les clics court et long sur les éléments de la liste
         this.listViewStations.setOnItemClickListener(new ItemOnClick());
@@ -70,6 +67,27 @@ public class MainActivity extends AppCompatActivity {
         this.buttonAjouter = (Button) this.findViewById(R.id.buttonAjouter);
         this.buttonAjouter.setEnabled(false);
         this.buttonAjouter.setOnClickListener(new BoutonAjouterOnClick());
+
+        // récupération de la liste de stations de vélos
+        try {
+                // instancie et exécute un thread séparé pour récupérer les stations de vélos
+                ThreadStationsVelosGet unThread;
+                unThread = new ThreadStationsVelosGet();
+                unThread.start();
+                unThread.join(5000);
+                if (lesDonnees != null && lesDonnees.size() > 0) {
+                    // on crée l'adaptateur en lui indiquant l'activité, le layout et la source de données
+                    adaptateur = new StationVeloAdapter(this, R.layout.stationvelo_list_item, this.lesDonnees);
+                    // on associe l'adaptateur au composant ListView
+                    listViewStations.setAdapter(adaptateur);
+                }
+                else {
+                    Toast.makeText(this, R.string.erreurStationsVelos, Toast.LENGTH_LONG).show();
+                }
+        }
+        catch (Exception uneException) {
+            Toast.makeText(this, getText(R.string.erreurStationsVelos) + "\n" + uneException.toString(), Toast.LENGTH_LONG).show();
+        }
     }
 
     //region classes écouteurs
@@ -208,4 +226,29 @@ public class MainActivity extends AppCompatActivity {
             return rowView;
         }
     }
+    //region ClassesThreads
+    /**
+     * Classe interne pour prendre en charge l'appel à un service web et sa réponse
+     * La vérification de la connexion d'un visiteur fait en effet appel au service web et peut donc prendre quelques sec.
+     * à partir d'Android 3.0, une requête HTTP doit être effectuée à l'intérieur d'une tache asynchrone
+     * @see Thread
+     */
+    private class ThreadStationsVelosGet extends Thread {
+        @Override
+        /**
+         * Permet de lancer l'exécution de la tache longue
+         * ici, on demande les organisations à partir des login et mot de passe saisis
+         */
+        public void run() {
+            // cette méthode permet de lancer l'exécution de la tache longue
+            // ici, on demande l'authentification de l'étudiant
+            try {
+                lesDonnees = Passerelle.getLesStationsVelos();
+            }
+            catch (Exception ex) {
+                Log.e(this.getClass().getName(), getString(R.string.erreurStationsVelos) + "\n" + ex.getMessage());
+            }
+        }
+    }
+//endregion ClassesThreads
 }
