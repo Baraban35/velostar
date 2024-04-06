@@ -42,17 +42,17 @@ public class JSONTest {
             arrayStations = unJsonObject.getJSONArray("records");
             System.out.println("Nombre de stations réel : " + arrayStations.length());
 
-            // récupère les champs de la première station
-            JSONObject uneStation = arrayStations.getJSONObject(0).getJSONObject("fields");
-            System.out.println("Infos de la première station -- ");
-            System.out.println("Id station : " + uneStation.getInt("idstation"));
-            System.out.println("Nom : " + uneStation.getString("nom"));
-            System.out.println("Nombre vélos disponibles : " + uneStation.getInt("nombrevelosdisponibles"));
-            System.out.println("Nombre attaches disponibles : " + uneStation.getInt("nombreemplacementsdisponibles"));
-            System.out.println("Latitude : " + uneStation.getJSONArray("coordonnees").getDouble(0));
-            System.out.println("Longitude : " + uneStation.getJSONArray("coordonnees").getDouble(1));
-
-
+            // récupère les champs de chacune des n stations
+            for (int i=0 ; i < nbStations ; i++) {
+                JSONObject uneStation = arrayStations.getJSONObject(i).getJSONObject("fields");
+                System.out.println("Infos de la station position " + i + " -- ");
+                System.out.println("Id station : " + uneStation.getInt("idstation"));
+                System.out.println("Nom : " + uneStation.getString("nom"));
+                System.out.println("Nombre vélos disponibles : " + uneStation.getInt("nombrevelosdisponibles"));
+                System.out.println("Nombre attaches disponibles : " + uneStation.getInt("nombreemplacementsdisponibles"));
+                System.out.println("Latitude : " + uneStation.getJSONArray("coordonnees").getDouble(0));
+                System.out.println("Longitude : " + uneStation.getJSONArray("coordonnees").getDouble(1));
+            }
         }
         catch (Exception uneException) {
             System.out.println("JSONTest :Format JSON inattendu\n" + uneException.toString());
