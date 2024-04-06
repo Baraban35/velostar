@@ -1,0 +1,94 @@
+{
+  "nhits": 3,
+  "parameters": {
+    "dataset": [
+      "vls-stations-etat-tr"
+    ],
+    "timezone": "UTC",
+    "rows": 3,
+    "format": "json",
+    "geofilter.distance": [
+      "48.126212,-1.680891,1000"
+    ]
+  },
+  "records": [
+    {
+      "datasetid": "vls-stations-etat-tr",
+      "recordid": "308c3a6e8233c8d790dad6af6e3e2969ac60ab60",
+      "fields": {
+        "etat": "En fonctionnement",
+        "lastupdate": "2019-03-16T17:04:05+00:00",
+        "nombrevelosdisponibles": 11,
+        "nombreemplacementsactuels": 24,
+        "dist": "525",
+        "nom": "Armorique",
+        "nombreemplacementsdisponibles": 13,
+        "idstation": "5586",
+        "coordonnees": [
+          48.129277,
+          -1.675501
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.675501,
+          48.129277
+        ]
+      },
+      "record_timestamp": "2019-03-16T17:05:00+00:00"
+    },
+    {
+      "datasetid": "vls-stations-etat-tr",
+      "recordid": "404d6afc42d64a43e0037ee4310b806acd0528fc",
+      "fields": {
+        "etat": "En fonctionnement",
+        "lastupdate": "2019-03-16T17:04:05+00:00",
+        "nombrevelosdisponibles": 16,
+        "nombreemplacementsactuels": 29,
+        "dist": "597",
+        "nom": "Auberge de Jeunesse",
+        "nombreemplacementsdisponibles": 13,
+        "idstation": "5537",
+        "coordonnees": [
+          48.120876,
+          -1.681876
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.681876,
+          48.120876
+        ]
+      },
+      "record_timestamp": "2019-03-16T17:05:00+00:00"
+    },
+    {
+      "datasetid": "vls-stations-etat-tr",
+      "recordid": "13ee3c09373c7c06c2b69509243d91d2338a76ff",
+      "fields": {
+        "etat": "En fonctionnement",
+        "lastupdate": "2019-03-16T17:04:05+00:00",
+        "nombrevelosdisponibles": 18,
+        "nombreemplacementsactuels": 26,
+        "dist": "983",
+        "nom": "Hôtel Dieu",
+        "nombreemplacementsdisponibles": 8,
+        "idstation": "5506",
+        "coordonnees": [
+          48.117596,
+          -1.677849
+        ]
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -1.677849,
+          48.117596
+        ]
+      },
+      "record_timestamp": "2019-03-16T17:05:00+00:00"
+    }
+  ]
+}
