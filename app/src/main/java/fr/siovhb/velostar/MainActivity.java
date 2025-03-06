@@ -14,6 +14,8 @@ import android.view.ViewGroup;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
+import android.widget.CheckBox;
+import android.widget.CompoundButton;
 import android.widget.EditText;
 import android.widget.ListView;
 import android.widget.TextView;
@@ -28,7 +30,7 @@ public class MainActivity extends AppCompatActivity {
     ArrayList<StationVelo> lesDonnees;
     StationVeloAdapter adaptateur;
     private EditText editTextNom;
-    private Button buttonAjouter;
+    private Button buttonSupprimer;
 
     /**
      * Méthode appelée lors de la création de l'activité
@@ -64,9 +66,8 @@ public class MainActivity extends AppCompatActivity {
         this.editTextNom.addTextChangedListener(new TextNomOnChange());
 
         // on récupère l'id du bouton Ajouter
-        this.buttonAjouter = (Button) this.findViewById(R.id.buttonAjouter);
-        this.buttonAjouter.setEnabled(false);
-        this.buttonAjouter.setOnClickListener(new BoutonAjouterOnClick());
+        this.buttonSupprimer = (Button) this.findViewById(R.id.buttonSupprimer);
+        this.buttonSupprimer.setOnClickListener(new BoutonSupprimerOnClick());
 
         // récupération de la liste de stations de vélos
         try {
@@ -138,14 +139,16 @@ public class MainActivity extends AppCompatActivity {
     /**
      * Classe interne servant d'écouteur de l'événement click sur le bouton Ajouter
      */
-    private class BoutonAjouterOnClick implements View.OnClickListener {
+    private class BoutonSupprimerOnClick implements View.OnClickListener {
         public void onClick(View v) {
+/*            for (int i=0 ; i < listViewStations.getSe)
             // on récupère le nom de station à partir de la zone editable
             String leNom = editTextNom.getText().toString();
             StationVelo laStation = new StationVelo(0, leNom, 0,0);
             lesDonnees.add(0, laStation); // ajout en début de liste
             // on prévient l'adaptateur que la source de données a changé
             adaptateur.notifyDataSetChanged();
+  */
         }
     }
     /**
@@ -174,7 +177,7 @@ public class MainActivity extends AppCompatActivity {
 
         @Override
         public void afterTextChanged(Editable editable) {
-            buttonAjouter.setEnabled(editable.toString().length() > 0);
+            // buttonAjouter.setEnabled(editable.toString().length() > 0);
         }
     }
 
@@ -202,6 +205,7 @@ public class MainActivity extends AppCompatActivity {
             LayoutInflater inflater;
             View rowView;
             TextView textViewStationNom, textViewStationId, textViewStationNbVelosDispos, textViewStationNbAttachesDispos;
+            CheckBox checkBoxSelect;
             StationVelo uneStationVelo;
 
             // demande d'obtention d'un désérialisateur de layout xml,
@@ -215,6 +219,7 @@ public class MainActivity extends AppCompatActivity {
             textViewStationId = (TextView) rowView.findViewById(R.id.textViewId);
             textViewStationNbAttachesDispos = (TextView) rowView.findViewById(R.id.textViewNbAttachesDisponibles);
             textViewStationNbVelosDispos = (TextView) rowView.findViewById(R.id.textViewNbVelosDisponibles);
+            checkBoxSelect = (CheckBox) rowView.findViewById(R.id.chkSelect);
 
             // affecte le contenu des widgets d'après le contenu de l'élément reçu
             uneStationVelo = values.get(position);
@@ -222,7 +227,15 @@ public class MainActivity extends AppCompatActivity {
             textViewStationNom.setText(uneStationVelo.getNom());
             textViewStationNbVelosDispos.setText(String.valueOf(uneStationVelo.getNbVelosDisponibles()));
             textViewStationNbAttachesDispos.setText(String.valueOf(uneStationVelo.getNbAttachesDisponibles()));
+            checkBoxSelect.setTag(position);
 
+            checkBoxSelect.setOnCheckedChangeListener(new CompoundButton.OnCheckedChangeListener() {
+                @Override
+                public void onCheckedChanged(CompoundButton compoundButton, boolean b) {
+                    int pos = (Integer)compoundButton.getTag();
+                    listViewStations.setSelection(pos);
+                }
+            });
             return rowView;
         }
     }

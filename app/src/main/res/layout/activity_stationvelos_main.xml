@@ -19,7 +19,7 @@
         android:autofillHints="" />
 
     <Button
-        android:id="@+id/buttonAjouter"
+        android:id="@+id/buttonSupprimer"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="@string/bouton" />
@@ -29,8 +29,8 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginBottom="17dp"
-        android:layout_marginStart="16dp" >
-
+        android:layout_marginStart="16dp"
+        android:choiceMode="multipleChoice">
     </ListView>
 
 </LinearLayout>

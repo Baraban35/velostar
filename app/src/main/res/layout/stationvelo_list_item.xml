@@ -56,4 +56,14 @@
         android:layout_toStartOf="@id/textViewNbAttachesDisponibles"
         app:srcCompat="@drawable/attache" />
 
+    <CheckBox
+        android:id="@+id/chkSelect"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignTop="@id/textViewNom"
+        android:layout_alignParentEnd="false"
+        android:layout_alignParentBottom="false"
+        android:layout_centerInParent="true"
+        android:layout_toLeftOf="@id/imageViewNbAttachesDispos" />
+
 </RelativeLayout>
